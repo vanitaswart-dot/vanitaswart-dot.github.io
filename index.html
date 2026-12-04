@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vanita's Daily English Hub</title>
+  <style>
+    :root {
+      --bg: #f4f9f9;
+      --surface: #ffffff;
+      --surface-soft: #eef7f6;
+      --text: #0f172a;
+      --muted: #475569;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-light: #ccfbf1;
+      --border: #d5e8e6;
+      --shadow: 0 6px 20px rgba(13, 148, 136, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1618;
+        --surface: #112124;
+        --surface-soft: #162b2f;
+        --text: #e2f1f0;
+        --muted: #94b3b0;
+        --teal: #2dd4bf;
+        --teal-dark: #14b8a6;
+        --teal-light: #134e4a;
+        --border: #203d42;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      opacity: 0.92;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #0f766e;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .date-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .word {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pos {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--surface-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .meaning {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+
+    .example {
+      background: var(--surface-soft);
+      border-left: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .tip {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .gate-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1.5px dashed var(--teal);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gate-card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .gate-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .gate-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gate-input {
+      flex: 1 1 200px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .gate-error {
+      font-size: 13px;
+      color: #dc2626;
+      font-weight: 600;
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 24px 0 12px;
+      color: var(--text);
+    }
+
+    .pdf-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .pdf-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pdf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pdf-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .pdf-info p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @media print {
+      .toolbar, .hero-actions, .gate-card, .footer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">Vanita Swart · Study, Speak, Excel</span>
+        <span class="badge">Updated Daily · 8:00 AM KST</span>
+      </div>
+      <h1>Daily English Vocabulary &amp; Study Hub</h1>
+      <p>Daily Business English expressions, phrasal verbs, and natural conversation cues—preview today's free sample below, or unlock the full set with your student code.</p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="https://vanitaswart.com" target="_blank" rel="noopener">Book a Lesson · vanitaswart.com</a>
+        <button class="btn btn-outline hidden" id="print-btn" type="button" onclick="downloadStudySheetPDF()">Download Study Sheet (PDF)</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters hidden" id="filters-bar" role="tablist" aria-label="Category filter">
+        <button class="chip active" type="button" data-filter="all">All (6)</button>
+        <button class="chip" type="button" data-filter="business">Business Expressions</button>
+        <button class="chip" type="button" data-filter="phrasal">Phrasal Verbs</button>
+        <button class="chip" type="button" data-filter="cues">Conversation Cues</button>
+      </div>
+      <div class="date-label" id="today-date">Friday, Dec 4, 2026 · Today's Free Sample</div>
+    </div>
+
+    <section class="grid" id="vocab-grid" aria-live="polite"></section>
+
+    <section class="gate-card" id="gate-card">
+      <h2>🔒 5 More Phrases for Registered Students</h2>
+      <p>Enter your monthly student code to unlock today's full Business English expressions, phrasal verbs, conversation cues, and printable PDF sheet.</p>
+      <form class="gate-form" id="gate-form">
+        <input class="gate-input" id="gate-input" type="password" placeholder="Enter student code" autocomplete="off" />
+        <button class="chip" id="toggle-code-btn" type="button" aria-label="Show passcode">Show</button>
+        <button class="btn btn-teal" type="submit">Unlock Today's Set</button>
+      </form>
+      <div class="gate-error" id="gate-error">That code didn't match—check with Vanita for this month's student code.</div>
+      <div>
+        <a class="btn btn-white" href="https://vanitaswart.com" target="_blank" rel="noopener" style="border:1px solid var(--border);">New student? Book a Free 15-Min Consultation</a>
+      </div>
+    </section>
+
+    <div class="hidden" id="student-extras">
+      <h2 class="section-title">📰 Today's Daily Reading</h2>
+      <article class="card" style="margin-bottom: 18px;">
+        <div class="card-head">
+          <div class="word" id="reading-title">Why Your Daily Coffee Habit May Not Wreck Your Sleep</div>
+          <span class="pos" id="reading-meta">Health &amp; Science · Dec 2026</span>
+        </div>
+        <p id="reading-body" style="font-size:14px; line-height:1.65;">
+          If you drink coffee every day and sometimes struggle to fall asleep, caffeine may not be the main culprit. Two recent studies from the University of Bristol and the University of Zurich found that long-term daily coffee and tea drinkers adapt over time. While heavy drinkers (four or more cups a day) slept about 11 to 13 minutes less per night, overnight brain-wave recordings showed stronger restorative "delta-wave" activity—meaning their brains compensated by going into deeper sleep. Researchers say daytime stress or existing sleep debt often drives people to drink more coffee, rather than the morning mug causing insomnia.
+        </p>
+        <div class="example" id="reading-questions">
+          <strong>Discussion Questions:</strong><br />
+          1. How many cups of coffee or tea do you usually drink a day, and does it affect your sleep?<br />
+          2. Do you have a cutoff time for caffeine in the afternoon, or can you drink coffee anytime?
+        </div>
+      </article>
+
+      <h2 class="section-title">📚 Past Archive</h2>
+      <div id="archive-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;"></div>
+
+      <h2 class="section-title">Study Notes &amp; Quick Guides</h2>
+      <section class="pdf-list">
+        <div class="pdf-card">
+          <div class="pdf-info">
+            <h3>Today's 5-Minute Review</h3>
+            <p>Download today's vocabulary and reading as a clean PDF study sheet.</p>
+          </div>
+          <button class="chip active" type="button" onclick="downloadStudySheetPDF()">Save PDF</button>
+        </div>
+        <div class="pdf-card">
+          <div class="pdf-info">
+            <h3>Want 1-on-1 Feedback?</h3>
+            <p>Book a 15-minute consultation or full lesson on vanitaswart.com.</p>
+          </div>
+          <a class="chip active" href="https://vanitaswart.com" target="_blank" rel="noopener" style="text-decoration:none;">Open Site</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      Taught by Vanita Swart · <a href="https://vanitaswart.com" target="_blank" rel="noopener">vanitaswart.com</a>
+    </footer>
+  </div>
+
+  <script>
+    const STUDENT_CODE = "VANITA12";
+    const UNLOCK_KEY = "vanita_hub_unlocked";
+
+    const VOCAB_ITEMS = [
+      {
+        category: "business",
+        tag: "Free Sample · Business Expression",
+        word: "ballpark figure",
+        meaning: "대략적인 수치 / 어림잡은 금액",
+        example: "Could you give me a ballpark figure for the Q1 marketing budget before we finalize the plan?",
+        tip: "Very useful when you need a quick rough estimate rather than an exact number.",
+        free: true
+      },
+      {
+        category: "business",
+        tag: "Business Expression",
+        word: "loop someone in",
+        meaning: "(업무·메일 등에) ~를 포함시키다 / 상황을 공유하다",
+        example: "Let's loop Sarah in on this email thread so she has the latest schedule.",
+        tip: "Natural alternative to 'include someone' in emails and Slack messages.",
+        free: false
+      },
+      {
+        category: "phrasal",
+        tag: "Phrasal Verb",
+        word: "iron out",
+        meaning: "(문제·세부 사항·차이 등을) 해결하다 / 조율하다",
+        example: "We still need to iron out a few small details before signing the contract.",
+        tip: "Think of smoothing wrinkles out of a shirt—great for resolving minor disagreements.",
+        free: false
+      },
+      {
+        category: "phrasal",
+        tag: "Phrasal Verb",
+        word: "come up with",
+        meaning: "(아이디어·해결책 등을) 생각해 내다 / 제안하다",
+        example: "Our team came up with a clever way to cut shipping times by two days.",
+        tip: "Always followed by the idea or plan ('come up with a solution').",
+        free: false
+      },
+      {
+        category: "cues",
+        tag: "Conversation Cue",
+        word: "Long story short...",
+        meaning: "요약하자면 / 간단히 말해서...",
+        example: "Long story short, we missed the early train and had to take a taxi.",
+        tip: "Perfect for skipping extra background and getting straight to the point.",
+        free: false
+      },
+      {
+        category: "cues",
+        tag: "Conversation Cue",
+        word: "I see where you're coming from.",
+        meaning: "무슨 말씀이신지 이해해요 / 그 입장 이해합니다.",
+        example: "I see where you're coming from, though I think we should test the smaller version first.",
+        tip: "Respectful way to acknowledge someone's point before sharing a different view.",
+        free: false
+      }
+    ];
+
+    const ARCHIVE_DAYS = [
+      {
+        date: "Thursday, Dec 3, 2026",
+        readingTitle: "Is the 9-to-5 Workday Coming to an End?",
+        readingBody: "New global research from G-P suggests that 62% of employees expect the traditional 9-to-5 schedule to disappear by 2035, and one-third believe it will happen even sooner—by 2030. As companies build international teams across different time zones and rely more on AI tools, rigid office hours are giving way to flexible schedules and \"micro-weeks.\" More than 40% of workers also expect to hold multiple income streams within the next three years.",
+        items: [
+          { tag: "Business Expression", word: "touch base", meaning: "간단히 연락해 상황을 확인하다 / 안부를 묻다", example: "I'm just writing to touch base on the Q4 proposal before Friday's meeting." },
+          { tag: "Business Expression", word: "on the same page", meaning: "같은 이해를 공유하다 / 의견이 일치하다", example: "Let's review the timeline together so everyone is on the same page." },
+          { tag: "Phrasal Verb", word: "follow up on", meaning: "~에 대해 후속 조치를 하다 / 다시 확인하다", example: "I'd like to follow up on the feedback you shared last week." },
+          { tag: "Phrasal Verb", word: "wrap up", meaning: "마무리하다 / 끝내다", example: "Let's wrap up today's call with our action items for Monday." },
+          { tag: "Conversation Cue", word: "Speaking of which...", meaning: "그 말이 나와서 말인데...", example: "Speaking of which, how did your presentation go yesterday?" },
+          { tag: "Conversation Cue", word: "That makes total sense.", meaning: "완전 이해돼요 / 그럴 만하네요.", example: "Oh, you're moving closer to the office—that makes total sense." }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("vocab-grid");
+    const archiveList = document.getElementById("archive-list");
+    const buttons = document.querySelectorAll(".filters .chip");
+    const gateCard = document.getElementById("gate-card");
+    const gateForm = document.getElementById("gate-form");
+    const gateInput = document.getElementById("gate-input");
+    const toggleCodeBtn = document.getElementById("toggle-code-btn");
+    const gateError = document.getElementById("gate-error");
+    const filtersBar = document.getElementById("filters-bar");
+    const printBtn = document.getElementById("print-btn");
+    const studentExtras = document.getElementById("student-extras");
+    const todayDate = document.getElementById("today-date");
+
+    let unlocked = sessionStorage.getItem(UNLOCK_KEY) === "1";
+
+    function updateGateUI() {
+      if (unlocked) {
+        gateCard.classList.add("hidden");
+        filtersBar.classList.remove("hidden");
+        printBtn.classList.remove("hidden");
+        studentExtras.classList.remove("hidden");
+        todayDate.textContent = "Friday, Dec 4, 2026 · Full Student Set";
+      } else {
+        gateCard.classList.remove("hidden");
+        filtersBar.classList.add("hidden");
+        printBtn.classList.add("hidden");
+        studentExtras.classList.add("hidden");
+        todayDate.textContent = "Friday, Dec 4, 2026 · Today's Free Sample";
+      }
+    }
+
+    function render(filter) {
+      grid.textContent = "";
+      const visiblePool = unlocked ? VOCAB_ITEMS : VOCAB_ITEMS.filter((i) => i.free);
+      const items = filter === "all"
+        ? visiblePool
+        : visiblePool.filter((item) => item.category === filter);
+
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+
+        const word = document.createElement("div");
+        word.className = "word";
+        word.textContent = item.word;
+
+        const pos = document.createElement("span");
+        pos.className = "pos";
+        pos.textContent = item.tag;
+
+        head.appendChild(word);
+        head.appendChild(pos);
+
+        const meaning = document.createElement("div");
+        meaning.className = "meaning";
+        meaning.textContent = item.meaning;
+
+        const example = document.createElement("div");
+        example.className = "example";
+        example.textContent = item.example;
+
+        const tip = document.createElement("div");
+        tip.className = "tip";
+        tip.textContent = "Tip: " + item.tip;
+
+        card.appendChild(head);
+        card.appendChild(meaning);
+        card.appendChild(example);
+        card.appendChild(tip);
+        grid.appendChild(card);
+      });
+    }
+
+    if (toggleCodeBtn) {
+      toggleCodeBtn.addEventListener("click", () => {
+        const isHidden = gateInput.type === "password";
+        gateInput.type = isHidden ? "text" : "password";
+        toggleCodeBtn.textContent = isHidden ? "Hide" : "Show";
+      });
+    }
+
+    gateForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (gateInput.value.trim().toUpperCase() === STUDENT_CODE) {
+        unlocked = true;
+        sessionStorage.setItem(UNLOCK_KEY, "1");
+        gateError.style.display = "none";
+        updateGateUI();
+        render("all");
+      } else {
+        gateError.style.display = "block";
+      }
+    });
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.filter);
+      });
+    });
+
+    function renderArchive() {
+      if (!archiveList) return;
+      archiveList.textContent = "";
+      if (!ARCHIVE_DAYS.length) {
+        const empty = document.createElement("div");
+        empty.className = "card";
+        empty.style.padding = "14px 16px";
+        empty.innerHTML = '<div class="tip">Past daily vocabulary sets and readings will automatically appear here after each 8:00 AM update.</div>';
+        archiveList.appendChild(empty);
+        return;
+      }
+      ARCHIVE_DAYS.forEach((day) => {
+        const box = document.createElement("details");
+        box.className = "card";
+        box.style.padding = "14px 16px";
+        const sum = document.createElement("summary");
+        sum.style.cursor = "pointer";
+        sum.style.fontWeight = "700";
+        sum.style.fontSize = "14px";
+        sum.textContent = day.date + (day.readingTitle ? " · " + day.readingTitle : "");
+        box.appendChild(sum);
+
+        const body = document.createElement("div");
+        body.style.marginTop = "12px";
+        body.style.display = "flex";
+        body.style.flexDirection = "column";
+        body.style.gap = "8px";
+
+        (day.items || []).forEach((it) => {
+          const row = document.createElement("div");
+          row.className = "example";
+          row.innerHTML = "<strong>" + it.word + "</strong> (" + it.tag + ") — " + it.meaning + "<br><em>" + it.example + "</em>";
+          body.appendChild(row);
+        });
+
+        if (day.readingTitle && day.readingBody) {
+          const r = document.createElement("div");
+          r.className = "tip";
+          r.style.marginTop = "4px";
+          r.innerHTML = "<strong>Reading: " + day.readingTitle + "</strong><br>" + day.readingBody;
+          body.appendChild(r);
+        }
+
+        box.appendChild(body);
+        archiveList.appendChild(box);
+      });
+    }
+
+    function drawWrapped(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || "").split(/\s+/);
+      let line = "";
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + " " + words[i] : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          line = words[i];
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, curY);
+        curY += lineHeight;
+      }
+      return curY;
+    }
+
+    function buildJpegPdfBlob(canvases) {
+      const encoder = new TextEncoder();
+      const chunks = [];
+      let byteLen = 0;
+      const pushStr = (s) => {
+        const b = encoder.encode(s);
+        chunks.push(b);
+        byteLen += b.length;
+      };
+      const pushBytes = (b) => {
+        chunks.push(b);
+        byteLen += b.length;
+      };
+
+      const objs = [];
+      const addObj = (parts) => {
+        objs.push(parts);
+        return objs.length;
+      };
+
+      const pagesId = addObj([]);
+      const pageIds = [];
+
+      canvases.forEach((cv, idx) => {
+        const dataUrl = cv.toDataURL("image/jpeg", 0.92);
+        const b64 = dataUrl.split(",")[1];
+        const bin = atob(b64);
+        const jpgBytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) jpgBytes[i] = bin.charCodeAt(i);
+
+        const imgName = "/Im" + idx;
+        const imgId = addObj([
+          "<< /Type /XObject /Subtype /Image /Width " + cv.width + " /Height " + cv.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpgBytes.length + " >>\nstream\n",
+          jpgBytes,
+          "\nendstream"
+        ]);
+        const streamStr = "q\n595 0 0 842 0 0 cm\n" + imgName + " Do\nQ";
+        const contentId = addObj(["<< /Length " + streamStr.length + " >>\nstream\n" + streamStr + "\nendstream"]);
+        const pageId = addObj([
+          "<< /Type /Page /Parent " + pagesId + " 0 R /MediaBox [0 0 595 842] /Resources << /XObject << " + imgName + " " + imgId + " 0 R >> >> /Contents " + contentId + " 0 R >>"
+        ]);
+        pageIds.push(pageId);
+      });
+
+      objs[pagesId - 1] = ["<< /Type /Pages /Kids [" + pageIds.map((id) => id + " 0 R").join(" ") + "] /Count " + pageIds.length + " >>"];
+      const catalogId = addObj(["<< /Type /Catalog /Pages " + pagesId + " 0 R >>"]);
+
+      pushStr("%PDF-1.4\n");
+      const offsets = [0];
+      objs.forEach((parts, idx) => {
+        offsets.push(byteLen);
+        pushStr((idx + 1) + " 0 obj\n");
+        parts.forEach((p) => (typeof p === "string" ? pushStr(p) : pushBytes(p)));
+        pushStr("\nendobj\n");
+      });
+      const xrefPos = byteLen;
+      pushStr("xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n");
+      for (let i = 1; i < offsets.length; i++) {
+        pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+      }
+      pushStr("trailer\n<< /Size " + (objs.length + 1) + " /Root " + catalogId + " 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    function newPdfPageCanvas(pageNum) {
+      const cv = document.createElement("canvas");
+      cv.width = 1190;
+      cv.height = 1684;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, cv.width, cv.height);
+
+      if (pageNum === 1) {
+        const grad = ctx.createLinearGradient(70, 56, 1120, 200);
+        grad.addColorStop(0, "#0F766E");
+        grad.addColorStop(0.55, "#0D9488");
+        grad.addColorStop(1, "#0284C7");
+        ctx.fillStyle = grad;
+        ctx.fillRect(70, 56, 1050, 146);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 36px Pretendard, sans-serif";
+        ctx.fillText("Vanita's Daily English Hub", 104, 114);
+        ctx.font = "600 21px Pretendard, sans-serif";
+        ctx.fillText(todayDate.textContent, 104, 150);
+        ctx.font = "500 18px Pretendard, sans-serif";
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        ctx.fillText("Vanita Swart  ·  Study, Speak, Excel  ·  vanitaswart.com", 104, 182);
+      } else {
+        ctx.fillStyle = "#0D9488";
+        ctx.fillRect(70, 56, 1050, 8);
+      }
+
+      ctx.fillStyle = "#D5E8E6";
+      ctx.fillRect(70, 1602, 1050, 2);
+      ctx.fillStyle = "#0D9488";
+      ctx.font = "600 18px Pretendard, sans-serif";
+      ctx.fillText("Taught by Vanita Swart  ·  https://vanitaswart.com", 70, 1636);
+      ctx.fillText("Page " + pageNum, 1055, 1636);
+
+      return { cv, ctx, y: pageNum === 1 ? 245 : 105 };
+    }
+
+    function downloadStudySheetPDF() {
+      try {
+        const pages = [];
+        let page = newPdfPageCanvas(1);
+        pages.push(page.cv);
+        const ensureSpace = (needed) => {
+          if (page.y + needed > 1565) {
+            page = newPdfPageCanvas(pages.length + 1);
+            pages.push(page.cv);
+          }
+        };
+        const drawSectionBar = (title) => {
+          ensureSpace(64);
+          const { ctx } = page;
+          ctx.fillStyle = "#CCFBF1";
+          ctx.fillRect(70, page.y - 30, 1050, 42);
+          ctx.fillStyle = "#0D9488";
+          ctx.fillRect(70, page.y - 30, 8, 42);
+          ctx.fillStyle = "#0F766E";
+          ctx.font = "bold 24px Pretendard, sans-serif";
+          ctx.fillText(title, 94, page.y);
+          page.y += 42;
+        };
+
+        drawSectionBar("Today's Vocabulary & Expressions");
+
+        VOCAB_ITEMS.forEach((item, idx) => {
+          ensureSpace(190);
+          const { ctx } = page;
+          ctx.fillStyle = "#0284C7";
+          ctx.font = "bold 24px Pretendard, sans-serif";
+          ctx.fillText((idx + 1) + ". " + item.word, 74, page.y);
+
+          ctx.fillStyle = "#0D9488";
+          ctx.font = "600 18px Pretendard, sans-serif";
+          ctx.fillText("[" + item.tag + "]", 74 + ctx.measureText((idx + 1) + ". " + item.word + "  ").width + 8, page.y);
+          page.y += 32;
+
+          ctx.fillStyle = "#0F766E";
+          ctx.font = "bold 20px Pretendard, sans-serif";
+          page.y = drawWrapped(ctx, item.meaning, 86, page.y, 1020, 28);
+
+          ctx.fillStyle = "#EEF7F6";
+          ctx.fillRect(86, page.y - 16, 1020, 44);
+          ctx.fillStyle = "#0D9488";
+          ctx.fillRect(86, page.y - 16, 5, 44);
+          ctx.fillStyle = "#0F172A";
+          ctx.font = "500 19px Pretendard, sans-serif";
+          page.y = drawWrapped(ctx, item.example, 102, page.y + 8, 990, 26);
+          page.y += 10;
+
+          ctx.fillStyle = "#475569";
+          ctx.font = "500 18px Pretendard, sans-serif";
+          page.y = drawWrapped(ctx, "Tip: " + item.tip, 86, page.y, 1020, 25);
+          page.y += 22;
+        });
+
+        const rTitle = document.getElementById("reading-title");
+        const rMeta = document.getElementById("reading-meta");
+        const rBody = document.getElementById("reading-body");
+        const rQ = document.getElementById("reading-questions");
+        if (rTitle && rBody) {
+          drawSectionBar("Today's Daily Reading" + (rMeta ? " · " + rMeta.textContent : ""));
+          ensureSpace(260);
+          const { ctx } = page;
+          ctx.fillStyle = "#0F172A";
+          ctx.font = "bold 24px Pretendard, sans-serif";
+          page.y = drawWrapped(ctx, rTitle.textContent, 74, page.y, 1040, 32);
+          page.y += 8;
+
+          ctx.fillStyle = "#334155";
+          ctx.font = "500 20px Pretendard, sans-serif";
+          page.y = drawWrapped(ctx, rBody.textContent.trim(), 74, page.y, 1040, 30);
+          page.y += 16;
+
+          if (rQ) {
+            ensureSpace(140);
+            ctx.fillStyle = "#0F766E";
+            ctx.font = "bold 20px Pretendard, sans-serif";
+            page.y = drawWrapped(ctx, rQ.innerText.trim(), 86, page.y, 1020, 28);
+          }
+        }
+
+        const blob = buildJpegPdfBlob(pages);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Vanita-Daily-English-Study-Sheet.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      } catch (err) {
+        const btn = document.getElementById("print-btn");
+        if (btn) btn.textContent = "PDF failed — try again";
+      }
+    }
+
+    updateGateUI();
+    render("all");
+    renderArchive();
+  </script>
+</body>
+</html>
