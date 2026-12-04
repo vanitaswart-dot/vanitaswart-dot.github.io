@@ -827,11 +827,13 @@
           const { ctx } = page;
           ctx.fillStyle = "#0284C7";
           ctx.font = "bold 24px Pretendard, sans-serif";
-          ctx.fillText((idx + 1) + ". " + item.word, 74, page.y);
+          const headText = (idx + 1) + ". " + item.word;
+          ctx.fillText(headText, 74, page.y);
+          const headWidth = ctx.measureText(headText).width;
 
           ctx.fillStyle = "#0D9488";
           ctx.font = "600 18px Pretendard, sans-serif";
-          ctx.fillText("[" + item.tag + "]", 74 + ctx.measureText((idx + 1) + ". " + item.word + "  ").width + 8, page.y);
+          ctx.fillText("[" + item.tag + "]", 74 + headWidth + 14, page.y);
           page.y += 32;
 
           ctx.fillStyle = "#0F766E";
@@ -858,9 +860,9 @@
         const rBody = document.getElementById("reading-body");
         const rQ = document.getElementById("reading-questions");
         if (rTitle && rBody) {
+          ensureSpace(64 + 260);
           drawSectionBar("Today's Daily Reading" + (rMeta ? " · " + rMeta.textContent : ""));
-          ensureSpace(260);
-          const { ctx } = page;
+          let ctx = page.ctx;
           ctx.fillStyle = "#0F172A";
           ctx.font = "bold 24px Pretendard, sans-serif";
           page.y = drawWrapped(ctx, rTitle.textContent, 74, page.y, 1040, 32);
@@ -873,6 +875,7 @@
 
           if (rQ) {
             ensureSpace(140);
+            if (page.ctx !== ctx) ctx = page.ctx;
             ctx.fillStyle = "#0F766E";
             ctx.font = "bold 20px Pretendard, sans-serif";
             page.y = drawWrapped(ctx, rQ.innerText.trim(), 86, page.y, 1020, 28);
