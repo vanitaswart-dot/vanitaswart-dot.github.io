@@ -860,7 +860,7 @@
         const rBody = document.getElementById("reading-body");
         const rQ = document.getElementById("reading-questions");
         if (rTitle && rBody) {
-          ensureSpace(64 + 260);
+          ensureSpace(64 + 260 + 140);
           drawSectionBar("Today's Daily Reading" + (rMeta ? " · " + rMeta.textContent : ""));
           let ctx = page.ctx;
           ctx.fillStyle = "#0F172A";
