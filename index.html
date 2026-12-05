@@ -557,6 +557,7 @@
     const printBtn = document.getElementById("print-btn");
     const studentExtras = document.getElementById("student-extras");
     const todayDate = document.getElementById("today-date");
+    const TODAY_LABEL = document.getElementById("today-date").textContent.split(" · ")[0];
 
     let unlocked = sessionStorage.getItem(UNLOCK_KEY) === "1";
 
@@ -566,13 +567,13 @@
         filtersBar.classList.remove("hidden");
         printBtn.classList.remove("hidden");
         studentExtras.classList.remove("hidden");
-        todayDate.textContent = "Friday, Dec 4, 2026 · Full Student Set";
+        todayDate.textContent = TODAY_LABEL + " · Full Student Set";
       } else {
         gateCard.classList.remove("hidden");
         filtersBar.classList.add("hidden");
         printBtn.classList.add("hidden");
         studentExtras.classList.add("hidden");
-        todayDate.textContent = "Friday, Dec 4, 2026 · Today's Free Sample";
+        todayDate.textContent = TODAY_LABEL + " · Today's Free Sample";
       }
     }
 
