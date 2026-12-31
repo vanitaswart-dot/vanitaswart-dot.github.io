@@ -392,7 +392,7 @@
         <button class="chip" type="button" data-filter="phrasal">Phrasal Verbs</button>
         <button class="chip" type="button" data-filter="cues">Conversation Cues</button>
       </div>
-      <div class="date-label" id="today-date">Thursday, Dec 31, 2026 · Today's Free Sample</div>
+      <div class="date-label" id="today-date">Friday, Jan 1, 2027 · Today's Free Sample</div>
     </div>
 
     <section class="grid" id="vocab-grid" aria-live="polite"></section>
@@ -415,16 +415,16 @@
       <h2 class="section-title">📰 Today's Daily Reading</h2>
       <article class="card" style="margin-bottom: 18px;">
         <div class="card-head">
-          <div class="word" id="reading-title">'Loud Working': Showing Your Value Without Looking Like You're Bragging</div>
-          <span class="pos" id="reading-meta">Careers &amp; Workplace · Dec 2026</span>
+          <div class="word" id="reading-title">Beyond AI Adoption: What Happens to the Time We Save in 2027?</div>
+          <span class="pos" id="reading-meta">Future of Work · Jan 2027</span>
         </div>
         <p id="reading-body" style="font-size:14px; line-height:1.65;">
-          With job uncertainty still on many minds, more employees are trying to make sure their efforts get noticed—a habit career experts sometimes call "loud working." According to a December 27, 2026 Philadelphia Inquirer report, there is a fine line between healthy self-advocacy and what one executive described as "productivity theater." Sending late-night messages or working extra hours just to look busy can quickly lead to burnout and pressure teammates who are trying to stay off the clock. Instead, coaches suggest keeping a running list of your wins, asking a trusted colleague to weigh in on how you come across in meetings, and sending a short weekly summary to your manager. Ultimately, focus on doing the work well—not just being seen doing it.
+          Getting employees to try AI is one thing, but turning faster tasks into healthier, better work is another. According to a December 30, 2026 LSE Business Review analysis, 82% of AI users finish tasks more quickly and 70% report lower cognitive effort—saving about 19% of their working week on average. Yet faster output doesn't automatically translate into higher performance ratings; qualities like judgment, resilience, and willingness to learn still stand apart. Meanwhile, workers reinvested roughly 72% of their saved time back into work. Without clear direction, that extra capacity simply becomes a new baseline—higher expectations with the same pressure. The real question for 2027 is which exhausting habits teams choose to leave behind.
         </p>
         <div class="example" id="reading-questions">
           <strong>Discussion Questions:</strong><br />
-          1. Have you ever seen "productivity theater" at work? How did it affect the team?<br />
-          2. How do you usually share your wins with a manager without sounding like you're bragging?
+          1. When a tool saves you time at work, do you usually get more breathing room—or just more tasks?<br />
+          2. What is one workplace habit you would like to leave behind in 2027?
         </div>
       </article>
 
@@ -456,67 +456,80 @@
   </div>
 
   <script>
-    const STUDENT_CODE = "VANITA12";
+    const STUDENT_CODE = "VANITA01";
     const UNLOCK_KEY = "vanita_hub_unlocked";
 
     const VOCAB_ITEMS = [
       {
         category: "business",
         tag: "Free Sample · Business Expression",
-        word: "productivity theater",
-        meaning: "보여주기식 업무 / 바쁜 척하는 행동",
-        example: "Sending emails at midnight just to look dedicated is classic productivity theater.",
-        tip: "Describes performing visible busywork—like unnecessary meetings or late messages—instead of focusing on real results.",
+        word: "new baseline",
+        meaning: "새로운 기준선 / 당연시되는 최소 수준",
+        example: "Once AI speeds up reporting, faster turnarounds quickly become the new baseline.",
+        tip: "Used when a temporary improvement or extra effort quietly turns into the standard everyone expects.",
         free: true
       },
       {
         category: "business",
         tag: "Business Expression",
-        word: "off the clock",
-        meaning: "퇴근 후 / 근무 시간 외에",
-        example: "Try not to check Slack messages when you're off the clock—rest matters too.",
-        tip: "Everyday phrase for personal time outside paid working hours.",
+        word: "cognitive effort",
+        meaning: "인지적 부담 / 머리를 쓰는 수고",
+        example: "Clear templates cut down on cognitive effort so you can focus on decisions that matter.",
+        tip: "Clean workplace phrase for the mental energy required to think, concentrate, or solve a task.",
         free: false
       },
       {
         category: "phrasal",
         tag: "Phrasal Verb",
-        word: "weigh in (on)",
-        meaning: "(논의·문제에) 의견을 보태다 / 한마디 하다",
-        example: "Could you weigh in on how my presentation sounded to the client?",
-        tip: "Natural way to invite someone's perspective or honest feedback during a discussion.",
+        word: "translate into",
+        meaning: "(~으로) 이어지다 / 결과로 나타나다",
+        example: "Finishing tasks faster doesn't always translate into better overall results.",
+        tip: "Sharp way to connect an effort or change to its real-world outcome.",
         free: false
       },
       {
         category: "phrasal",
         tag: "Phrasal Verb",
-        word: "come across",
-        meaning: "(특정한) 인상을 주다 / ~하게 비치다",
-        example: "She came across as calm and confident, even during tough questions.",
-        tip: "Essential for talking about how others perceive your tone, attitude, or style.",
+        word: "leave behind",
+        meaning: "뒤로하다 / 버리고 가다",
+        example: "Going into 2027, many teams want to leave behind late-night emails and unnecessary meetings.",
+        tip: "Natural New Year phrase for dropping an old habit, routine, or problem as you move forward.",
         free: false
       },
       {
         category: "cues",
         tag: "Conversation Cue",
-        word: "There's a fine line between...",
-        meaning: "~와 ... 사이는 종이 한 장 차이예요.",
-        example: "There's a fine line between being thorough and overthinking every detail.",
-        tip: "Great expression for pointing out a subtle balance where something good can easily go too far.",
+        word: "It's one thing to..., but...",
+        meaning: "~하는 것과 ...하는 것은 별개예요.",
+        example: "It's one thing to adopt a new tool, but using it well takes real practice.",
+        tip: "Polite, balanced way to show a gap between an easy first step and the harder reality that follows.",
         free: false
       },
       {
         category: "cues",
         tag: "Conversation Cue",
-        word: "Don't underestimate the value of...",
-        meaning: "~의 가치를 과소평가하지 마세요.",
-        example: "Don't underestimate the value of a short Friday recap email to your manager.",
-        tip: "Polite, persuasive way to highlight a simple habit or skill that makes a bigger difference than people expect.",
+        word: "The real question is...",
+        meaning: "진짜 핵심은… / 중요한 질문은…",
+        example: "We can save an hour a day—the real question is how we choose to use that time.",
+        tip: "Smooth way to pivot a conversation toward the most important point.",
         free: false
       }
     ];
 
     const ARCHIVE_DAYS = [
+      {
+        date: "Thursday, Dec 31, 2026",
+        readingTitle: "'Loud Working': Showing Your Value Without Looking Like You're Bragging",
+        readingBody: "With job uncertainty still on many minds, more employees are trying to make sure their efforts get noticed—a habit career experts sometimes call \"loud working.\" According to a December 27, 2026 Philadelphia Inquirer report, there is a fine line between healthy self-advocacy and what one executive described as \"productivity theater.\" Sending late-night messages or working extra hours just to look busy can quickly lead to burnout and pressure teammates who are trying to stay off the clock. Instead, coaches suggest keeping a running list of your wins, asking a trusted colleague to weigh in on how you come across in meetings, and sending a short weekly summary to your manager. Ultimately, focus on doing the work well—not just being seen doing it.",
+        items: [
+          { tag: "Business Expression", word: "productivity theater", meaning: "보여주기식 업무 / 바쁜 척하는 행동" },
+          { tag: "Business Expression", word: "off the clock", meaning: "퇴근 후 / 근무 시간 외에" },
+          { tag: "Phrasal Verb", word: "weigh in (on)", meaning: "(논의·문제에) 의견을 보태다 / 한마디 하다" },
+          { tag: "Phrasal Verb", word: "come across", meaning: "(특정한) 인상을 주다 / ~하게 비치다" },
+          { tag: "Conversation Cue", word: "There's a fine line between...", meaning: "~와 ... 사이는 종이 한 장 차이예요." },
+          { tag: "Conversation Cue", word: "Don't underestimate the value of...", meaning: "~의 가치를 과소평가하지 마세요." }
+        ]
+      },
       {
         date: "Wednesday, Dec 30, 2026",
         readingTitle: "Why More Young Workers Want Growth Without a Corner Office",
